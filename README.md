@@ -8,7 +8,6 @@ A full-stack Learning Management System built with the MERN stack featuring role
 - **Role-Based Access Control**: Three distinct user roles (Admin, Instructor, Student)
 - **Course Management**: Full CRUD operations for courses and lessons
 - **Enrollment System**: Students can enroll in courses and track progress
-- **Instructor Assignment**: Admins can assign instructors to courses
 - **Progress Tracking**: Students can track their completion status for each lesson
 - **Professional UI**: Clean, minimal design with green accents
 
