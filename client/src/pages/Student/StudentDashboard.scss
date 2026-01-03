@@ -1,0 +1,393 @@
+@import '../../styles/abstracts/variables';
+
+.student-dashboard {
+  // Welcome Section
+  .dashboard-welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: $space-xl;
+    gap: $space-base;
+
+    .welcome-text {
+      h1 {
+        font-size: $font-2xl;
+        font-weight: $font-bold;
+        color: $color-black;
+        margin: 0 0 $space-xs;
+      }
+
+      p {
+        font-size: $font-base;
+        color: $color-gray;
+        margin: 0;
+      }
+    }
+  }
+
+  // Stats Cards
+  .dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: $space-base;
+    margin-bottom: $space-xl;
+  }
+
+  .stat-card {
+    display: flex;
+    align-items: center;
+    gap: $space-base;
+    padding: $space-lg;
+
+    .stat-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: $radius-lg;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+
+      &.enrolled {
+        background: rgba($color-green, 0.1);
+        color: $color-green;
+      }
+
+      &.active {
+        background: rgba($color-info, 0.1);
+        color: $color-info;
+      }
+
+      &.completed {
+        background: rgba($color-success, 0.1);
+        color: $color-success;
+      }
+
+      &.achievements {
+        background: rgba($color-warning, 0.1);
+        color: $color-warning;
+      }
+    }
+
+    .stat-content {
+      .stat-number {
+        font-size: $font-2xl;
+        font-weight: $font-bold;
+        color: $color-black;
+        margin: 0;
+        line-height: 1;
+      }
+
+      .stat-label {
+        font-size: $font-sm;
+        color: $color-gray;
+        margin: $space-xs 0 0;
+      }
+    }
+  }
+
+  // Section Styles
+  .dashboard-section {
+    margin-bottom: $space-xl;
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: $space-base;
+
+      h2 {
+        display: flex;
+        align-items: center;
+        gap: $space-sm;
+        font-size: $font-lg;
+        font-weight: $font-semibold;
+        color: $color-black;
+        margin: 0;
+
+        svg {
+          color: $color-green;
+        }
+      }
+
+      .view-all {
+        display: flex;
+        align-items: center;
+        gap: $space-xs;
+        font-size: $font-sm;
+        color: $color-green;
+        text-decoration: none;
+        font-weight: $font-medium;
+        transition: color $transition-fast;
+
+        &:hover {
+          color: $color-green-dark;
+        }
+      }
+    }
+  }
+
+  // Continue Learning Card
+  .continue-section {
+    .continue-card {
+      display: flex;
+      gap: $space-xl;
+      padding: $space-lg;
+      cursor: pointer;
+
+      .continue-image {
+        width: 280px;
+        height: 180px;
+        flex-shrink: 0;
+        border-radius: $radius-md;
+        overflow: hidden;
+
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          transition: transform $transition-slow;
+        }
+      }
+
+      &:hover .continue-image img {
+        transform: scale(1.05);
+      }
+
+      .continue-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+
+        h3 {
+          font-size: $font-xl;
+          font-weight: $font-semibold;
+          color: $color-black;
+          margin: 0 0 $space-sm;
+        }
+
+        .course-description {
+          font-size: $font-sm;
+          color: $color-gray;
+          line-height: 1.6;
+          margin: 0 0 $space-base;
+          flex: 1;
+        }
+
+        .progress-section {
+          margin-bottom: $space-base;
+
+          .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-top: $space-sm;
+            font-size: $font-sm;
+            color: $color-gray;
+
+            .percentage {
+              font-weight: $font-semibold;
+              color: $color-green;
+            }
+          }
+        }
+
+        button {
+          align-self: flex-start;
+        }
+      }
+    }
+  }
+
+  // Course Grid
+  .course-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: $space-base;
+  }
+
+  .course-card {
+    cursor: pointer;
+    transition: transform $transition-base, box-shadow $transition-base;
+
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: $shadow-lg;
+    }
+
+    .course-image {
+      height: 140px;
+      overflow: hidden;
+      margin: -$space-base;
+      margin-bottom: $space-base;
+      border-radius: $radius-lg $radius-lg 0 0;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform $transition-slow;
+      }
+    }
+
+    &:hover .course-image img {
+      transform: scale(1.05);
+    }
+
+    .course-content {
+      h3 {
+        font-size: $font-base;
+        font-weight: $font-semibold;
+        color: $color-black;
+        margin: 0 0 $space-sm;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .course-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: $space-sm;
+
+        .lessons-count {
+          font-size: $font-xs;
+          color: $color-gray;
+        }
+      }
+    }
+  }
+
+  // Completed Grid
+  .completed-grid {
+    display: flex;
+    flex-direction: column;
+    gap: $space-sm;
+  }
+
+  .completed-card {
+    display: flex;
+    align-items: center;
+    gap: $space-base;
+    padding: $space-base;
+
+    .completed-badge {
+      width: 48px;
+      height: 48px;
+      background: $color-green-light;
+      border-radius: $radius-lg;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: $color-green;
+      flex-shrink: 0;
+    }
+
+    .completed-content {
+      flex: 1;
+
+      h4 {
+        font-size: $font-base;
+        font-weight: $font-medium;
+        color: $color-black;
+        margin: 0 0 $space-xs;
+      }
+
+      .completed-date {
+        font-size: $font-xs;
+        color: $color-gray;
+      }
+    }
+  }
+
+  // Empty State
+  .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: $space-3xl;
+    text-align: center;
+
+    svg {
+      color: $color-light-gray;
+      margin-bottom: $space-lg;
+    }
+
+    h2 {
+      font-size: $font-xl;
+      font-weight: $font-semibold;
+      color: $color-black;
+      margin: 0 0 $space-sm;
+    }
+
+    p {
+      font-size: $font-base;
+      color: $color-gray;
+      margin: 0 0 $space-xl;
+      max-width: 400px;
+    }
+  }
+}
+
+// Responsive Styles
+@media (max-width: $breakpoint-lg) {
+  .student-dashboard {
+    .dashboard-stats {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .continue-section .continue-card {
+      flex-direction: column;
+
+      .continue-image {
+        width: 100%;
+        height: 200px;
+      }
+    }
+  }
+}
+
+@media (max-width: $breakpoint-md) {
+  .student-dashboard {
+    .dashboard-welcome {
+      flex-direction: column;
+      align-items: flex-start;
+
+      button {
+        width: 100%;
+      }
+    }
+
+    .dashboard-stats {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .stat-card {
+      flex-direction: column;
+      text-align: center;
+      gap: $space-sm;
+    }
+
+    .course-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+@media (max-width: $breakpoint-sm) {
+  .student-dashboard {
+    .dashboard-stats {
+      grid-template-columns: 1fr;
+    }
+
+    .completed-card {
+      flex-wrap: wrap;
+
+      button {
+        width: 100%;
+        margin-top: $space-sm;
+      }
+    }
+  }
+}

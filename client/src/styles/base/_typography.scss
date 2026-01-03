@@ -1,0 +1,85 @@
+h1 {
+  font-size: $font-2xl;
+  margin-bottom: $space-base;
+
+  @include respond(md) {
+    font-size: 2.25rem;
+  }
+}
+
+h2 {
+  font-size: $font-xl;
+  margin-bottom: $space-md;
+}
+
+h3 {
+  font-size: $font-lg;
+  margin-bottom: $space-sm;
+}
+
+h4 {
+  font-size: $font-base;
+  margin-bottom: $space-sm;
+}
+
+h5 {
+  font-size: $font-sm;
+  margin-bottom: $space-xs;
+}
+
+h6 {
+  font-size: $font-xs;
+  margin-bottom: $space-xs;
+}
+
+.text-xs {
+  font-size: $font-xs;
+}
+
+.text-sm {
+  font-size: $font-sm;
+}
+
+.text-base {
+  font-size: $font-base;
+}
+
+.text-lg {
+  font-size: $font-lg;
+}
+
+.text-xl {
+  font-size: $font-xl;
+}
+
+.text-2xl {
+  font-size: $font-2xl;
+}
+
+.text-gray {
+  color: $color-gray;
+}
+
+.text-light-gray {
+  color: $color-light-gray;
+}
+
+.text-green {
+  color: $color-green;
+}
+
+.text-error {
+  color: $color-error;
+}
+
+.font-medium {
+  font-weight: $font-medium;
+}
+
+.font-semibold {
+  font-weight: $font-semibold;
+}
+
+.font-bold {
+  font-weight: $font-bold;
+}

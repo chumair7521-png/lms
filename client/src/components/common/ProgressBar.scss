@@ -1,0 +1,79 @@
+@import '../../styles/abstracts/variables';
+
+.progress-bar {
+  width: 100%;
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: $space-sm;
+  }
+
+  &__label {
+    font-size: $font-sm;
+    color: $color-gray;
+    font-weight: $font-medium;
+  }
+
+  &__percentage {
+    font-size: $font-sm;
+    color: $color-black;
+    font-weight: $font-semibold;
+  }
+
+  &__track {
+    width: 100%;
+    background: $color-light-gray;
+    border-radius: $radius-lg;
+    overflow: hidden;
+  }
+
+  &__fill {
+    height: 100%;
+    border-radius: $radius-lg;
+    transition: width $transition-slow;
+
+    &--green {
+      background: linear-gradient(90deg, $color-green 0%, $color-green-dark 100%);
+    }
+
+    &--blue {
+      background: linear-gradient(90deg, $color-info 0%, darken($color-info, 10%) 100%);
+    }
+
+    &--orange {
+      background: linear-gradient(90deg, $color-warning 0%, darken($color-warning, 10%) 100%);
+    }
+  }
+
+  // Size variants
+  &--small {
+    .progress-bar__track {
+      height: 4px;
+    }
+    .progress-bar__header {
+      margin-bottom: $space-xs;
+    }
+    .progress-bar__label,
+    .progress-bar__percentage {
+      font-size: $font-xs;
+    }
+  }
+
+  &--medium {
+    .progress-bar__track {
+      height: 8px;
+    }
+  }
+
+  &--large {
+    .progress-bar__track {
+      height: 12px;
+    }
+    .progress-bar__label,
+    .progress-bar__percentage {
+      font-size: $font-base;
+    }
+  }
+}

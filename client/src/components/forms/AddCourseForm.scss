@@ -1,0 +1,120 @@
+@import '../../styles/abstracts/variables';
+
+.add-course-form {
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $space-base;
+
+    @media (max-width: $breakpoint-sm) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+
+    .input-label {
+      font-size: $font-xs;
+      font-weight: $font-medium;
+      color: $color-black;
+    }
+
+    .input-required {
+      color: $color-error;
+      margin-left: $space-xs;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 0.65rem $space-md;
+      font-size: $font-sm;
+      color: $color-black;
+      background: $color-white;
+      border: 1px solid $color-light-gray;
+      border-radius: $radius-sm;
+      transition: all $transition-base;
+      font-family: $font-primary;
+
+      &:focus {
+        outline: 2px solid $color-green;
+        outline-offset: 0;
+        border-color: $color-green;
+      }
+
+      &::placeholder {
+        color: $color-gray;
+      }
+    }
+
+    textarea.input-field {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    select.input-field {
+      appearance: auto;
+      cursor: pointer;
+    }
+  }
+
+  .image-upload-placeholder {
+    border: 2px dashed $color-light-gray;
+    border-radius: $radius-sm;
+    padding: $space-2xl;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: $space-base;
+    background: $color-off-white;
+    text-align: center;
+
+    .placeholder-icon {
+      color: $color-gray;
+      opacity: 0.5;
+    }
+
+    .placeholder-text {
+      margin: 0;
+      font-size: $font-sm;
+      color: $color-gray;
+      font-weight: $font-medium;
+    }
+
+    .placeholder-subtext {
+      margin: 0;
+      font-size: $font-xs;
+      color: $color-gray;
+    }
+
+    .upload-button-placeholder {
+      display: flex;
+      align-items: center;
+      gap: $space-xs;
+      padding: $space-sm $space-lg;
+      background: $color-white;
+      border: 1px solid $color-light-gray;
+      border-radius: $radius-sm;
+      color: $color-gray;
+      font-size: $font-sm;
+      font-weight: $font-medium;
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+  }
+
+  .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: $space-base;
+    padding-top: $space-base;
+    border-top: 1px solid $color-light-gray;
+  }
+}

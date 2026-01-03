@@ -1,0 +1,74 @@
+@import '../../styles/abstracts/variables';
+
+.add-user-form {
+  display: flex;
+  flex-direction: column;
+  gap: $space-lg;
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $space-base;
+
+    @media (max-width: $breakpoint-sm) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+
+    .input-label {
+      font-size: $font-xs;
+      font-weight: $font-medium;
+      color: $color-black;
+    }
+
+    .input-required {
+      color: $color-error;
+      margin-left: $space-xs;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 0.65rem $space-md;
+      font-size: $font-sm;
+      color: $color-black;
+      background: $color-white;
+      border: 1px solid $color-light-gray;
+      border-radius: $radius-sm;
+      transition: all $transition-base;
+      font-family: $font-primary;
+
+      &:focus {
+        outline: 2px solid $color-green;
+        outline-offset: 0;
+        border-color: $color-green;
+      }
+
+      &::placeholder {
+        color: $color-gray;
+      }
+    }
+
+    textarea.input-field {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    select.input-field {
+      appearance: auto;
+      cursor: pointer;
+    }
+  }
+
+  .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: $space-base;
+    padding-top: $space-base;
+    border-top: 1px solid $color-light-gray;
+  }
+}

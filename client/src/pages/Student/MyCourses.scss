@@ -1,0 +1,258 @@
+@import '../../styles/abstracts/variables';
+
+.my-courses {
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: $space-xl;
+    gap: $space-base;
+
+    .header-text {
+      h1 {
+        font-size: $font-2xl;
+        font-weight: $font-bold;
+        color: $color-black;
+        margin: 0 0 $space-xs;
+      }
+
+      p {
+        font-size: $font-base;
+        color: $color-gray;
+        margin: 0;
+      }
+    }
+  }
+
+  &__filters {
+    display: flex;
+    gap: $space-sm;
+    margin-bottom: $space-xl;
+    padding: $space-xs;
+    background: $color-off-white;
+    border-radius: $radius-lg;
+    width: fit-content;
+
+    .filter-btn {
+      display: flex;
+      align-items: center;
+      gap: $space-sm;
+      padding: $space-sm $space-base;
+      background: none;
+      border: none;
+      border-radius: $radius-md;
+      font-size: $font-sm;
+      font-weight: $font-medium;
+      color: $color-gray;
+      cursor: pointer;
+      transition: all $transition-fast;
+
+      svg {
+        transition: color $transition-fast;
+      }
+
+      &:hover {
+        color: $color-black;
+      }
+
+      &.active {
+        background: $color-white;
+        color: $color-green;
+        box-shadow: $shadow-sm;
+
+        svg {
+          color: $color-green;
+        }
+      }
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: $space-lg;
+  }
+
+  .course-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    &__image {
+      position: relative;
+      height: 160px;
+      overflow: hidden;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform $transition-slow;
+      }
+
+      &:hover img {
+        transform: scale(1.05);
+      }
+    }
+
+    &__badge {
+      position: absolute;
+      top: $space-sm;
+      right: $space-sm;
+    }
+
+    &__completed-icon {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba($color-green, 0.9);
+      border-radius: 50%;
+      padding: $space-sm;
+      color: $color-white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    &__content {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: $space-base;
+      gap: $space-sm;
+    }
+
+    &__title {
+      font-size: $font-base;
+      font-weight: $font-semibold;
+      color: $color-black;
+      margin: 0;
+      line-height: 1.3;
+    }
+
+    &__description {
+      font-size: $font-sm;
+      color: $color-gray;
+      margin: 0;
+      line-height: 1.5;
+      flex: 1;
+    }
+
+    &__progress {
+      padding-top: $space-sm;
+      border-top: 1px solid $color-light-gray;
+
+      .progress-info {
+        display: flex;
+        justify-content: space-between;
+        margin-top: $space-xs;
+        font-size: $font-xs;
+        color: $color-gray;
+
+        .percentage {
+          font-weight: $font-semibold;
+          color: $color-green;
+        }
+      }
+    }
+
+    &__actions {
+      display: flex;
+      align-items: center;
+      gap: $space-sm;
+      margin-top: $space-sm;
+
+      .drop-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: $space-sm;
+        background: none;
+        border: 1px solid $color-light-gray;
+        border-radius: $radius-md;
+        color: $color-gray;
+        cursor: pointer;
+        transition: all $transition-fast;
+
+        &:hover {
+          border-color: $color-error;
+          color: $color-error;
+          background: rgba($color-error, 0.05);
+        }
+      }
+    }
+  }
+
+  .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: $space-3xl;
+    text-align: center;
+
+    svg {
+      color: $color-light-gray;
+      margin-bottom: $space-base;
+    }
+
+    h3 {
+      font-size: $font-lg;
+      font-weight: $font-semibold;
+      color: $color-black;
+      margin: 0 0 $space-sm;
+    }
+
+    p {
+      font-size: $font-sm;
+      color: $color-gray;
+      margin: 0 0 $space-lg;
+    }
+  }
+}
+
+.drop-modal {
+  p {
+    font-size: $font-base;
+    color: $color-black;
+    margin: 0 0 $space-sm;
+
+    strong {
+      color: $color-green;
+    }
+  }
+
+  .warning {
+    font-size: $font-sm;
+    color: $color-error;
+    margin-bottom: $space-lg;
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: $space-sm;
+  }
+}
+
+@media (max-width: $breakpoint-md) {
+  .my-courses {
+    &__header {
+      flex-direction: column;
+    }
+
+    &__filters {
+      width: 100%;
+      overflow-x: auto;
+
+      .filter-btn {
+        white-space: nowrap;
+      }
+    }
+
+    &__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}

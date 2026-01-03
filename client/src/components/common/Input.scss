@@ -1,0 +1,110 @@
+@import '../../styles/abstracts/variables';
+@import '../../styles/abstracts/mixins';
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: $space-md;
+
+  &.input-full {
+    width: 100%;
+  }
+}
+
+.input-label {
+  font-size: $font-xs;
+  font-weight: $font-medium;
+  color: $color-black;
+}
+
+.input-required {
+  color: $color-error;
+  margin-left: $space-xs;
+}
+
+.input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.input-field {
+  @include input-reset;
+  width: 100%;
+  padding: 0.65rem $space-md;
+  font-size: $font-sm;
+  color: $color-black;
+  background: $color-white;
+  border: 1px solid $color-light-gray;
+  border-radius: $radius-sm;
+  transition: all $transition-base;
+
+  &.input-password {
+    padding-right: 3rem;
+  }
+
+  &::placeholder {
+    color: $color-gray;
+    font-size: $font-sm;
+  }
+
+  &:focus {
+    outline: 2px solid $color-green;
+    outline-offset: 0;
+    border-color: $color-green;
+  }
+
+  &:disabled {
+    background: $color-off-white;
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  &.input-error {
+    border-color: $color-error;
+
+    &:focus {
+      outline-color: $color-error;
+    }
+  }
+}
+
+.password-toggle {
+  position: absolute;
+  right: $space-md;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  padding: $space-xs;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $color-gray;
+  transition: color $transition-base;
+
+  &:hover {
+    color: $color-black;
+  }
+
+  &:focus {
+    outline: none;
+  }
+
+  svg {
+    display: block;
+  }
+}
+
+.input-error-message {
+  font-size: 0.7rem;
+  color: $color-error;
+  margin-top: -$space-xs;
+}
+
+textarea.input-field {
+  min-height: 120px;
+  resize: vertical;
+  font-family: $font-primary;
+}

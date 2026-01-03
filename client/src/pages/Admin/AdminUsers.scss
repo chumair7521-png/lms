@@ -1,0 +1,190 @@
+@import '../../styles/abstracts/variables';
+
+.admin-users {
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: $space-lg;
+    gap: $space-lg;
+  }
+
+  .tabs-container {
+    display: flex;
+    gap: $space-sm;
+    border-bottom: 2px solid $color-light-gray;
+    overflow-x: auto;
+    flex: 1;
+  }
+
+  .tab-button {
+    display: flex;
+    align-items: center;
+    gap: $space-sm;
+    padding: $space-base $space-lg;
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    color: $color-gray;
+    font-size: $font-sm;
+    font-weight: $font-medium;
+    cursor: pointer;
+    transition: all $transition-base;
+    white-space: nowrap;
+
+    &:hover {
+      color: $color-black;
+      background: rgba($color-green, 0.05);
+    }
+
+    &.active {
+      color: $color-green;
+      border-bottom-color: $color-green;
+    }
+
+    .tab-count {
+      background: $color-light-gray;
+      color: $color-gray;
+      padding: 2px $space-sm;
+      border-radius: 12px;
+      font-size: $font-xs;
+      font-weight: $font-semibold;
+    }
+
+    &.active .tab-count {
+      background: $color-green-light;
+      color: $color-green-dark;
+    }
+  }
+
+  .users-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: $space-lg;
+  }
+
+  .user-card {
+    display: flex;
+    flex-direction: column;
+    gap: $space-base;
+
+    .user-card-header {
+      display: flex;
+      align-items: center;
+      gap: $space-base;
+    }
+
+    .user-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, $color-green 0%, $color-green-dark 100%);
+      color: $color-white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: $font-bold;
+      font-size: $font-lg;
+      text-transform: uppercase;
+    }
+
+    .user-info {
+      flex: 1;
+
+      h3 {
+        margin: 0 0 4px 0;
+        font-size: $font-base;
+        color: $color-black;
+      }
+
+      .user-email {
+        margin: 0;
+        font-size: $font-xs;
+        color: $color-gray;
+      }
+    }
+
+    .user-card-body {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: $space-sm 0;
+      border-top: 1px solid $color-light-gray;
+      border-bottom: 1px solid $color-light-gray;
+    }
+
+    .user-role {
+      display: flex;
+      align-items: center;
+      gap: $space-xs;
+      font-size: $font-sm;
+      font-weight: $font-medium;
+    }
+
+    .status-badge {
+      padding: 4px $space-sm;
+      border-radius: $radius-sm;
+      font-size: $font-xs;
+      font-weight: $font-semibold;
+
+      &.active {
+        background: $color-green-light;
+        color: $color-green-dark;
+      }
+
+      &.inactive {
+        background: $color-light-gray;
+        color: $color-gray;
+      }
+    }
+
+    .user-card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: $space-sm;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: $space-xs;
+    }
+
+    .icon-button {
+      padding: $space-xs;
+      background: none;
+      border: none;
+      border-radius: $radius-sm;
+      cursor: pointer;
+      transition: all $transition-base;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      &.edit {
+        color: $color-gray;
+
+        &:hover {
+          background: rgba($color-info, 0.1);
+          color: $color-info;
+        }
+      }
+
+      &.delete {
+        color: $color-gray;
+
+        &:hover {
+          background: rgba($color-error, 0.1);
+          color: $color-error;
+        }
+      }
+    }
+  }
+
+  .empty-state {
+    text-align: center;
+    color: $color-gray;
+    padding: $space-2xl;
+    margin: 0;
+  }
+}

@@ -1,0 +1,122 @@
+@import '../../styles/abstracts/variables';
+
+.lesson-notes {
+  background: $color-white;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  box-shadow: $shadow-sm;
+  position: relative;
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: $space-base;
+    border-bottom: 1px solid $color-light-gray;
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: $space-sm;
+
+      svg {
+        color: $color-green;
+      }
+
+      h3 {
+        font-size: $font-base;
+        font-weight: $font-semibold;
+        color: $color-black;
+        margin: 0;
+      }
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: $space-sm;
+
+      .saved-status {
+        display: flex;
+        align-items: center;
+        gap: $space-xs;
+        font-size: $font-xs;
+        color: $color-green;
+
+        svg {
+          color: $color-green;
+        }
+      }
+
+      .unsaved-status {
+        font-size: $font-xs;
+        color: $color-warning;
+      }
+    }
+  }
+
+  &__content {
+    padding: $space-base;
+
+    textarea {
+      width: 100%;
+      min-height: 150px;
+      padding: $space-md;
+      border: 1px solid $color-light-gray;
+      border-radius: $radius-md;
+      font-family: $font-primary;
+      font-size: $font-sm;
+      color: $color-black;
+      line-height: 1.6;
+      resize: vertical;
+      transition: border-color $transition-fast, box-shadow $transition-fast;
+
+      &::placeholder {
+        color: $color-gray;
+      }
+
+      &:focus {
+        outline: none;
+        border-color: $color-green;
+        box-shadow: 0 0 0 3px rgba($color-green, 0.1);
+      }
+
+      &:disabled {
+        background: $color-off-white;
+        cursor: not-allowed;
+      }
+    }
+  }
+
+  &__footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: $space-sm;
+
+    .char-count {
+      font-size: $font-xs;
+      color: $color-gray;
+    }
+  }
+
+  &__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba($color-white, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(2px);
+
+    p {
+      font-size: $font-sm;
+      color: $color-gray;
+      text-align: center;
+      padding: $space-lg;
+    }
+  }
+}

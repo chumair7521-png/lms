@@ -1,0 +1,61 @@
+@import '../../styles/abstracts/variables';
+
+.completion-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-xs;
+  padding: $space-xs $space-sm;
+  border-radius: $radius-lg;
+  font-weight: $font-medium;
+  transition: all $transition-fast;
+
+  &__label {
+    white-space: nowrap;
+  }
+
+  // Status variants
+  &--completed {
+    background: $color-green-light;
+    color: $color-green-dark;
+
+    svg {
+      color: $color-green;
+    }
+  }
+
+  &--active {
+    background: rgba($color-info, 0.1);
+    color: $color-info;
+
+    svg {
+      color: $color-info;
+    }
+  }
+
+  &--dropped {
+    background: rgba($color-gray, 0.1);
+    color: $color-gray;
+
+    svg {
+      color: $color-gray;
+    }
+  }
+
+  // Size variants
+  &--small {
+    padding: 2px $space-xs;
+    font-size: $font-xs;
+    gap: 2px;
+  }
+
+  &--medium {
+    padding: $space-xs $space-sm;
+    font-size: $font-sm;
+  }
+
+  &--large {
+    padding: $space-sm $space-md;
+    font-size: $font-base;
+    gap: $space-sm;
+  }
+}

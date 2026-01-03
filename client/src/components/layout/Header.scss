@@ -1,0 +1,122 @@
+@import '../../styles/abstracts/variables';
+@import '../../styles/abstracts/mixins';
+
+.header {
+  background: rgba($color-white, 0.98);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba($color-light-gray, 0.3);
+  padding: $space-sm 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.header-content {
+  @include flex-between;
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: $space-sm;
+  text-decoration: none;
+  color: $color-black;
+  transition: color $transition-base;
+
+  &:hover {
+    color: $color-green;
+  }
+
+  h2 {
+    margin: 0;
+    font-weight: $font-bold;
+    font-size: $font-lg;
+    letter-spacing: 0.5px;
+  }
+}
+
+.header-logo-icon {
+  width: 28px;
+  height: 28px;
+  color: $color-green;
+  transition: transform $transition-base;
+
+  .header-logo:hover & {
+    transform: scale(1.1) rotate(5deg);
+  }
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: $space-base;
+}
+
+.header-link {
+  display: flex;
+  align-items: center;
+  gap: $space-xs;
+  color: $color-black;
+  text-decoration: none;
+  font-weight: $font-medium;
+  font-size: $font-sm;
+  transition: color $transition-base;
+
+  svg {
+    flex-shrink: 0;
+  }
+
+  &:hover {
+    color: $color-green;
+  }
+}
+
+.header-user-profile {
+  display: flex;
+  align-items: center;
+  gap: $space-base;
+}
+
+.user-info-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.username {
+  font-size: $font-sm;
+  font-weight: $font-semibold;
+  color: $color-black;
+}
+
+.user-role-badge {
+  font-size: 0.625rem;
+  color: $color-gray;
+  text-transform: capitalize;
+  background: $color-green-light;
+  padding: 2px $space-sm;
+  border-radius: $radius-sm;
+}
+
+.user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, $color-green 0%, $color-green-dark 100%);
+  color: $color-white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: $font-bold;
+  font-size: $font-sm;
+  text-transform: uppercase;
+  box-shadow: 0 2px 8px rgba($color-green, 0.3);
+  cursor: pointer;
+  transition: transform $transition-base;
+
+  &:hover {
+    transform: scale(1.05);
+  }
+}

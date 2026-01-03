@@ -1,0 +1,389 @@
+@import '../../styles/abstracts/variables';
+
+.course-learning {
+  min-height: 100vh;
+  background: $color-off-white;
+
+  &--error {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: $space-xl;
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: $space-3xl;
+
+      svg {
+        color: $color-light-gray;
+        margin-bottom: $space-base;
+      }
+
+      h2 {
+        margin: 0 0 $space-sm;
+      }
+
+      p {
+        color: $color-gray;
+        margin: 0 0 $space-lg;
+      }
+    }
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: $space-base $space-xl;
+    background: $color-white;
+    border-bottom: 1px solid $color-light-gray;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    .header-center {
+      flex: 1;
+      text-align: center;
+      padding: 0 $space-lg;
+
+      h1 {
+        font-size: $font-lg;
+        font-weight: $font-semibold;
+        color: $color-black;
+        margin: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+
+    .header-progress {
+      display: flex;
+      align-items: center;
+      gap: $space-sm;
+      min-width: 200px;
+
+      .progress-bar {
+        flex: 1;
+      }
+
+      span {
+        font-size: $font-xs;
+        color: $color-gray;
+        white-space: nowrap;
+      }
+    }
+  }
+
+  &__content {
+    display: flex;
+    max-width: 1600px;
+    margin: 0 auto;
+    gap: $space-lg;
+    padding: $space-lg;
+  }
+
+  &__sidebar {
+    width: 320px;
+    flex-shrink: 0;
+    position: sticky;
+    top: calc(60px + $space-lg);
+    height: fit-content;
+    max-height: calc(100vh - 100px);
+  }
+
+  &__main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: $space-lg;
+  }
+
+  .lesson-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: $space-base;
+
+    .lesson-info {
+      .lesson-number {
+        font-size: $font-xs;
+        color: $color-gray;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: $space-xs;
+        display: block;
+      }
+
+      h2 {
+        font-size: $font-xl;
+        font-weight: $font-bold;
+        color: $color-black;
+        margin: 0;
+      }
+    }
+
+    .completed-badge {
+      display: flex;
+      align-items: center;
+      gap: $space-xs;
+      padding: $space-xs $space-sm;
+      background: $color-green-light;
+      color: $color-green-dark;
+      border-radius: $radius-lg;
+      font-size: $font-sm;
+      font-weight: $font-medium;
+
+      svg {
+        color: $color-green;
+      }
+    }
+  }
+
+  .lesson-video {
+    border-radius: $radius-lg;
+    overflow: hidden;
+    box-shadow: $shadow-md;
+  }
+
+  .lesson-content {
+    h3 {
+      font-size: $font-base;
+      font-weight: $font-semibold;
+      color: $color-black;
+      margin: 0 0 $space-base;
+    }
+
+    .content-text {
+      font-size: $font-base;
+      color: $color-gray;
+      line-height: 1.8;
+      white-space: pre-wrap;
+    }
+  }
+
+  .lesson-resources {
+    h3 {
+      display: flex;
+      align-items: center;
+      gap: $space-sm;
+      font-size: $font-base;
+      font-weight: $font-semibold;
+      color: $color-black;
+      margin: 0 0 $space-base;
+
+      svg {
+        color: $color-green;
+      }
+    }
+
+    .resources-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: $space-sm;
+
+      li a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: $space-sm $space-md;
+        background: $color-off-white;
+        border-radius: $radius-md;
+        color: $color-black;
+        text-decoration: none;
+        font-size: $font-sm;
+        transition: all $transition-fast;
+
+        &:hover {
+          background: $color-green-light;
+          color: $color-green-dark;
+        }
+
+        svg {
+          opacity: 0.5;
+        }
+      }
+    }
+  }
+
+  .lesson-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: $space-base;
+    padding-top: $space-lg;
+    border-top: 1px solid $color-light-gray;
+
+    button {
+      display: flex;
+      align-items: center;
+      gap: $space-xs;
+    }
+  }
+
+  .no-lessons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: $space-3xl;
+    text-align: center;
+
+    svg {
+      color: $color-light-gray;
+      margin-bottom: $space-base;
+    }
+
+    h2 {
+      margin: 0 0 $space-sm;
+    }
+
+    p {
+      color: $color-gray;
+      margin: 0;
+    }
+  }
+}
+
+// Course Complete Modal
+.course-complete-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba($color-black, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: $z-modal;
+  animation: fadeIn $transition-fast;
+}
+
+.course-complete-modal {
+  background: $color-white;
+  border-radius: $radius-lg;
+  padding: $space-2xl;
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
+  animation: scaleIn $transition-base;
+
+  .celebration {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto $space-lg;
+    background: $color-green-light;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: pulse 2s infinite;
+
+    svg {
+      color: $color-green;
+    }
+  }
+
+  h2 {
+    font-size: $font-xl;
+    color: $color-black;
+    margin: 0 0 $space-sm;
+  }
+
+  p {
+    font-size: $font-base;
+    color: $color-gray;
+    margin: 0 0 $space-xl;
+
+    strong {
+      color: $color-green;
+    }
+  }
+
+  .modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: $space-sm;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@media (max-width: $breakpoint-lg) {
+  .course-learning {
+    &__content {
+      flex-direction: column;
+    }
+
+    &__sidebar {
+      width: 100%;
+      position: static;
+      max-height: none;
+    }
+
+    &__header {
+      flex-wrap: wrap;
+      gap: $space-sm;
+
+      .header-center {
+        order: -1;
+        width: 100%;
+        padding: 0;
+        margin-bottom: $space-sm;
+      }
+
+      .header-progress {
+        flex: 1;
+      }
+    }
+  }
+}
+
+@media (max-width: $breakpoint-sm) {
+  .course-learning {
+    &__header {
+      padding: $space-sm $space-base;
+    }
+
+    &__content {
+      padding: $space-base;
+    }
+
+    .lesson-navigation {
+      flex-wrap: wrap;
+
+      button {
+        flex: 1;
+        min-width: calc(50% - $space-sm);
+        justify-content: center;
+      }
+    }
+  }
+}

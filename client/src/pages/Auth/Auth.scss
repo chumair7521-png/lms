@@ -1,0 +1,88 @@
+@import '../../styles/abstracts/variables';
+
+.auth-page {
+  min-height: calc(100vh - 57px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $space-lg;
+  background-image: url('https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?q=80&w=2073');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(10,10,10,0.6) 0%, rgba(0,200,83,0.25) 50%, rgba(255,255,255,0.75) 100%);
+    backdrop-filter: blur(3px);
+  }
+}
+
+.auth-container {
+  width: 100%;
+  max-width: 420px;
+  position: relative;
+  z-index: 1;
+}
+
+.auth-card {
+  padding: $space-xl;
+  backdrop-filter: blur(10px);
+  background: rgba($color-white, 0.95);
+}
+
+.auth-title {
+  font-size: $font-xl;
+  font-weight: $font-bold;
+  margin-bottom: $space-xs;
+  text-align: center;
+  letter-spacing: -0.3px;
+}
+
+.auth-subtitle {
+  color: $color-gray;
+  text-align: center;
+  margin-bottom: $space-lg;
+  font-size: $font-sm;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+}
+
+.auth-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-md;
+
+  @media (max-width: $breakpoint-sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.auth-footer {
+  text-align: center;
+  margin-top: $space-base;
+  color: $color-gray;
+  font-size: $font-xs;
+}
+
+.auth-link {
+  color: $color-green;
+  font-weight: $font-semibold;
+  text-decoration: none;
+  transition: color $transition-base;
+
+  &:hover {
+    color: $color-green-dark;
+    text-decoration: underline;
+  }
+}

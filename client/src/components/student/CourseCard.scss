@@ -1,0 +1,138 @@
+@import '../../styles/abstracts/variables';
+
+.student-course-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform $transition-base, box-shadow $transition-base;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-lg;
+  }
+
+  &__image {
+    position: relative;
+    width: 100%;
+    height: 160px;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform $transition-slow;
+    }
+
+    &:hover img {
+      transform: scale(1.05);
+    }
+  }
+
+  &__status {
+    position: absolute;
+    top: $space-sm;
+    right: $space-sm;
+  }
+
+  &__completed-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba($color-green, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: $color-white;
+    opacity: 0;
+    transition: opacity $transition-base;
+
+    .student-course-card:hover & {
+      opacity: 1;
+    }
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: $space-base;
+    gap: $space-sm;
+  }
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: $space-sm;
+  }
+
+  &__title {
+    font-size: $font-base;
+    font-weight: $font-semibold;
+    color: $color-black;
+    margin: 0;
+    line-height: 1.3;
+    flex: 1;
+  }
+
+  &__badges {
+    display: flex;
+    gap: $space-xs;
+    flex-shrink: 0;
+
+    .difficulty-badge {
+      font-size: $font-xs;
+      font-weight: $font-medium;
+      text-transform: capitalize;
+    }
+  }
+
+  &__description {
+    font-size: $font-sm;
+    color: $color-gray;
+    margin: 0;
+    line-height: 1.5;
+    flex: 1;
+  }
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-sm;
+    margin-top: auto;
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: $space-xs;
+      font-size: $font-xs;
+      color: $color-gray;
+
+      svg {
+        color: $color-green;
+      }
+    }
+  }
+
+  &__progress {
+    display: flex;
+    flex-direction: column;
+    gap: $space-xs;
+    padding-top: $space-sm;
+    border-top: 1px solid $color-light-gray;
+
+    .progress-text {
+      font-size: $font-xs;
+      color: $color-gray;
+      text-align: right;
+    }
+  }
+
+  &__actions {
+    margin-top: $space-sm;
+  }
+}

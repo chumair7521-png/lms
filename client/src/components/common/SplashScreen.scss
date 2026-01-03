@@ -1,0 +1,140 @@
+@import '../../styles/abstracts/variables';
+
+.splash-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(135deg, #0A0A0A 0%, #1A1A1A 50%, #0A0A0A 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: fadeIn 0.3s ease;
+
+  &.fade-out {
+    animation: fadeOut 0.5s ease forwards;
+  }
+}
+
+.splash-content {
+  text-align: center;
+  animation: slideUp 0.8s ease;
+}
+
+.splash-logo {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 1.5rem;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.logo-icon {
+  color: $color-green;
+  filter: drop-shadow(0 0 20px rgba(0, 200, 83, 0.5));
+  animation: fadeInScale 0.8s ease forwards;
+}
+
+.splash-title {
+  font-size: 3rem;
+  font-weight: $font-bold;
+  color: $color-white;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.5rem;
+  animation: fadeInUp 0.8s ease 0.5s backwards;
+}
+
+.splash-subtitle {
+  font-size: $font-base;
+  color: rgba($color-white, 0.7);
+  margin-bottom: 2rem;
+  animation: fadeInUp 0.8s ease 0.7s backwards;
+}
+
+.splash-loader {
+  width: 200px;
+  height: 3px;
+  background: rgba($color-white, 0.1);
+  border-radius: 2px;
+  margin: 0 auto;
+  overflow: hidden;
+  animation: fadeInUp 0.8s ease 0.9s backwards;
+}
+
+.loader-bar {
+  height: 100%;
+  background: linear-gradient(90deg, $color-green 0%, $color-green-light 50%, $color-green 100%);
+  background-size: 200% 100%;
+  border-radius: 2px;
+  animation: loading 1.5s ease-in-out infinite;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes loading {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}

@@ -1,0 +1,236 @@
+@import '../../styles/abstracts/variables';
+
+.admin-courses {
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: $space-lg;
+    gap: $space-lg;
+  }
+
+  .filter-buttons {
+    display: flex;
+    gap: $space-sm;
+    flex-wrap: wrap;
+    flex: 1;
+  }
+
+  .filter-btn {
+    display: flex;
+    align-items: center;
+    gap: $space-xs;
+    padding: $space-sm $space-base;
+    background: $color-white;
+    border: 2px solid $color-light-gray;
+    border-radius: $radius-sm;
+    color: $color-gray;
+    font-size: $font-sm;
+    font-weight: $font-medium;
+    cursor: pointer;
+    transition: all $transition-base;
+
+    &:hover {
+      border-color: $color-green;
+      color: $color-green;
+    }
+
+    &.active {
+      background: $color-green;
+      border-color: $color-green;
+      color: $color-white;
+    }
+  }
+
+  .courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: $space-lg;
+  }
+
+  .course-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 0;
+    transition: transform $transition-base, box-shadow $transition-base;
+
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    .course-image {
+      position: relative;
+      width: 100%;
+      height: 200px;
+      overflow: hidden;
+      background: $color-light-gray;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform $transition-base;
+      }
+
+      .course-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba($color-black, 0.7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity $transition-base;
+      }
+
+      &:hover {
+        img {
+          transform: scale(1.05);
+        }
+
+        .course-overlay {
+          opacity: 1;
+        }
+      }
+    }
+
+    .course-content {
+      padding: $space-lg;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: $space-base;
+    }
+
+    .course-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: $space-sm;
+
+      h3 {
+        margin: 0;
+        font-size: $font-lg;
+        color: $color-black;
+        flex: 1;
+      }
+    }
+
+    .course-badges {
+      display: flex;
+      flex-direction: column;
+      gap: $space-xs;
+      align-items: flex-end;
+    }
+
+    .difficulty-badge {
+      padding: 4px $space-sm;
+      border-radius: $radius-sm;
+      font-size: $font-xs;
+      font-weight: $font-semibold;
+      text-transform: capitalize;
+      background: $color-off-white;
+      border: 1px solid currentColor;
+      opacity: 0.9;
+    }
+
+    .status-badge {
+      padding: 4px $space-sm;
+      border-radius: $radius-sm;
+      font-size: $font-xs;
+      font-weight: $font-semibold;
+
+      &.published {
+        background: $color-green-light;
+        color: $color-green-dark;
+      }
+
+      &.draft {
+        background: $color-light-gray;
+        color: $color-gray;
+      }
+    }
+
+    .course-description {
+      margin: 0;
+      font-size: $font-sm;
+      color: $color-gray;
+      line-height: 1.6;
+    }
+
+    .course-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: $space-base;
+      padding-top: $space-sm;
+      border-top: 1px solid $color-light-gray;
+
+      .meta-item {
+        display: flex;
+        align-items: center;
+        gap: $space-xs;
+        font-size: $font-xs;
+        color: $color-gray;
+
+        svg {
+          flex-shrink: 0;
+        }
+      }
+    }
+
+    .course-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: $space-sm;
+      margin-top: auto;
+    }
+
+    .action-icons {
+      display: flex;
+      gap: $space-xs;
+    }
+
+    .icon-button {
+      padding: $space-xs;
+      background: none;
+      border: none;
+      border-radius: $radius-sm;
+      cursor: pointer;
+      transition: all $transition-base;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      &.edit {
+        color: $color-gray;
+
+        &:hover {
+          background: rgba($color-info, 0.1);
+          color: $color-info;
+        }
+      }
+
+      &.delete {
+        color: $color-gray;
+
+        &:hover {
+          background: rgba($color-error, 0.1);
+          color: $color-error;
+        }
+      }
+    }
+  }
+
+  .empty-state {
+    text-align: center;
+    color: $color-gray;
+    padding: $space-2xl;
+    margin: 0;
+  }
+}
